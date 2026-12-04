@@ -17,7 +17,9 @@ homepage/
 
 ## 日常修改
 
-页面按顶尖学者主页的经典结构组织，章节顺序：About / Research interests / News / Selected projects / Selected publications / Students / Teaching / Academic service / Awards and honors。当前 `index.md` 里全是 `[占位符]`，直接替换成你的真实内容即可，`##` 标题会生成导航锚点。
+页面按顶尖学者主页的经典结构组织，章节顺序：About / Research interests / News / Selected projects / Selected publications / Students / Teaching / Academic service / Awards and honors。`##` 标题会自动生成导航锚点。
+
+已填入的确定信息（来自南京大学软件学院公开主页）：身份与研究方向、招生名额、26 篇论文（2023–2026）、5 门课程、期刊审稿与会议 PC 列表。仍为 `[占位符]`、需要你自己补的部分：个人教育背景、News 动态、Projects、学生名单、Awards。
 
 **改正文**：编辑 `index.md`，只写 Markdown。例如：
 
@@ -79,10 +81,11 @@ git push
 
 ## 上线前检查清单
 
-- [ ] `_config.yml`：姓名、中文名、职位、院系、邮箱、办公室、Scholar / DBLP / 官方主页链接
-- [ ] `index.md`：把所有 `[占位符]` 替换成真实内容（About / Research / News / Projects / Publications / Students / Teaching / Service / Awards）
+- [x] `_config.yml`：姓名、职位、院系、邮箱、办公室、Scholar / DBLP / 官方主页链接（已按公开资料填好，核对即可）
+- [x] `index.md`：研究方向、招生、26 篇论文、课程、学术服务（已按公开资料填好，核对即可）
+- [ ] `index.md`：补齐 About 的教育背景、News 动态、Projects、学生名单、Awards
 - [ ] `images/`：如需照片，放入并在 `_config.yml` 的 `photo` 字段引用
-- [ ] 检查所有 `#` 占位链接，换成真实 URL
+- [ ] 把 Projects 里的 `#` 占位链接换成真实 URL；核对 2027 年招生信息是否仍有效
 
 ## 常见问题
 
