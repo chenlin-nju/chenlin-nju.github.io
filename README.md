@@ -17,17 +17,21 @@ homepage/
 
 ## 日常修改
 
-**改正文**：编辑 `index.md`，只写 Markdown。章节用 `##` 作为标题，例如：
+页面按顶尖学者主页的经典结构组织，章节顺序：About / Research interests / News / Selected projects / Selected publications / Students / Teaching / Academic service / Awards and honors。当前 `index.md` 里全是 `[占位符]`，直接替换成你的真实内容即可，`##` 标题会生成导航锚点。
+
+**改正文**：编辑 `index.md`，只写 Markdown。例如：
 
 ```markdown
-## 最新动态
+## News
 
 - **2026.09** — Paper accepted at NeurIPS 2026.
 ```
 
-**改个人信息**：编辑 `_config.yml` 里的 `name`、`name_second`、`position`、`affiliation`、`email`、`office`、`scholar`、`dblp`、`homepage`、`updated`。当前内容是南京大学软件学院陈林教授的公开资料（英文版）。
+**改个人信息**：编辑 `_config.yml` 里的 `name`、`name_second`、`position`、`affiliation`、`email`、`office`、`scholar`、`dblp`、`homepage`、`updated`。
 
-**加图片**：把图片放进 `images/`，在 `index.md` 里写 `![说明](images/your-photo.jpg)`。
+**加照片**：把照片放进 `images/`，然后在 `_config.yml` 里设置 `photo: images/photo.jpg`。留空时页面显示占位方块。
+
+**加其他图片**：在 `index.md` 里写 `![说明](images/your-image.jpg)`。
 
 ## 本地预览
 
@@ -76,9 +80,9 @@ git push
 ## 上线前检查清单
 
 - [ ] `_config.yml`：姓名、中文名、职位、院系、邮箱、办公室、Scholar / DBLP / 官方主页链接
-- [ ] `index.md`：自我介绍、招生、研究、教学、论文、学术服务——目前是陈林教授的公开资料
-- [ ] `images/`：如需照片，放入并在 `index.md` 引用
-- [ ] 核对论文列表与链接是否仍为最新（当前截至 2026 年 12 月）
+- [ ] `index.md`：把所有 `[占位符]` 替换成真实内容（About / Research / News / Projects / Publications / Students / Teaching / Service / Awards）
+- [ ] `images/`：如需照片，放入并在 `_config.yml` 的 `photo` 字段引用
+- [ ] 检查所有 `#` 占位链接，换成真实 URL
 
 ## 常见问题
 

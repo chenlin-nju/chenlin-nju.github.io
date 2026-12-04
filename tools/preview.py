@@ -44,11 +44,24 @@ def main():
     front, source = split_front_matter(
         (ROOT / "index.md").read_text(encoding="utf-8")
     )
-    body = markdown.markdown(source, extensions=["extra", "sane_lists"])
+    body = markdown.markdown(
+        source, extensions=["extra", "sane_lists", "toc"]
+    )
 
     css = (ROOT / "assets" / "css" / "style.css").read_text(encoding="utf-8")
 
     html = (ROOT / "_layouts" / "default.html").read_text(encoding="utf-8")
+
+    def conditional(match):
+        key, yes, no = match.group(1), match.group(2), match.group(3)
+        return yes if config.get(key, "").strip() else no
+
+    html = re.sub(
+        r"\{% if site\.(\w+) %\}(.*?)\{% else %\}(.*?)\{% endif %\}",
+        conditional,
+        html,
+        flags=re.S,
+    )
     for key, value in config.items():
         html = html.replace("{{ site.%s }}" % key, value)
     html = html.replace("{{ page.title }}", front.get("title", "首页"))
