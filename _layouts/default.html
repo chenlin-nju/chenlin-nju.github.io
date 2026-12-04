@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · {{ site.name }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <h1>{{ site.name }} <span class="name-second">{{ site.name_second }}</span></h1>
+    <p class="affiliation">{{ site.position }} · {{ site.affiliation }}</p>
+    <p class="office">{{ site.office }}</p>
+    <p class="links">
+      <a href="mailto:{{ site.email }}">Email</a>
+      <a href="{{ site.homepage }}">NJU Home</a>
+      <a href="{{ site.scholar }}">Google Scholar</a>
+      <a href="{{ site.dblp }}">DBLP</a>
+      <a href="https://github.com/{{ site.github }}">GitHub</a>
+    </p>
+  </header>
+
+  <hr>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer>
+    <span>Last updated: {{ site.updated }}</span>
+    <a href="https://github.com/{{ site.github }}/{{ site.github }}.github.io">Source</a>
+  </footer>
+</div>
+</body>
+</html>

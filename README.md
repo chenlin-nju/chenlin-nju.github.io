@@ -1,37 +1,89 @@
-## Welcome to Lin Chen Pages
+# 个人学术主页
 
-You can use the [editor on GitHub](https://github.com/chenlin-nju/chenlin-nju.github.io/edit/main/README.md) to maintain and preview the content for your website in Markdown files.
+基于 Jekyll 的静态个人主页。所有正文都用 Markdown 写，GitHub Pages 会自动构建，无需服务器。版式参照 Stanford 学者主页的克制风格：白底、单栏、信息优先。
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## 文件结构
 
-### Markdown
-
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
-
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```
+homepage/
+├── _config.yml            站点信息：姓名、职位、邮箱、链接
+├── _layouts/default.html  页面外壳（一般不用改）
+├── index.md               主页正文，你要改的主要是这个文件
+├── assets/css/style.css   样式（一般不用改）
+├── images/                放照片和项目截图
+├── tools/preview.py       本地预览脚本
+└── README.md              本说明
 ```
 
-For more details see [Basic writing and formatting syntax](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
+## 日常修改
 
-### Jekyll Themes
+**改正文**：编辑 `index.md`，只写 Markdown。章节用 `##` 作为标题，例如：
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/chenlin-nju/chenlin-nju.github.io/settings/pages). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+```markdown
+## 最新动态
 
-### Support or Contact
+- **2026.09** — Paper accepted at NeurIPS 2026.
+```
 
-Having trouble with Pages? Check out our [documentation](https://docs.github.com/categories/github-pages-basics/) or [contact support](https://support.github.com/contact) and we’ll help you sort it out.
+**改个人信息**：编辑 `_config.yml` 里的 `name`、`name_second`、`position`、`affiliation`、`email`、`office`、`scholar`、`dblp`、`homepage`、`updated`。当前内容是南京大学软件学院陈林教授的公开资料（英文版）。
+
+**加图片**：把图片放进 `images/`，在 `index.md` 里写 `![说明](images/your-photo.jpg)`。
+
+## 本地预览
+
+不需要 Ruby，只要 Python 3 和 `markdown` 库：
+
+```bash
+pip install markdown
+python tools/preview.py
+```
+
+本机已配好隔离环境，可直接运行：
+
+```bash
+C:/Users/lchen/.workbuddy/binaries/python/envs/default/Scripts/python.exe tools/preview.py
+```
+
+然后用浏览器打开 `preview/index.html`。改完 `index.md` 重新运行一次即可。
+
+## 部署到 GitHub Pages
+
+仓库 `chenlin-nju/chenlin-nju.github.io` 已存在（Public，默认分支 `main`），里面目前只有 GitHub 自动生成的 `README.md` 和 `_config.yml`（Cayman 主题），会被本站文件覆盖。
+
+在 `homepage/` 目录执行：
+
+```bash
+git init
+git add .
+git commit -m "Build personal homepage"
+git branch -M main
+git remote add origin https://github.com/chenlin-nju/chenlin-nju.github.io.git
+git push -u origin main
+```
+
+如果推送时 remote 已存在，先执行 `git remote remove origin` 再重加；如果提示远端有本地没有的文件，用 `git pull origin main --allow-unrelated-histories` 合并后再推。
+
+然后打开仓库页面 → **Settings** → **Pages** → Build and deployment，Source 选 **Deploy from a branch**，Branch 选 `main`、目录选 `/ (root)`，点 Save。等 1–2 分钟，访问 `https://chenlin-nju.github.io`。
+
+以后每次改完内容：
+
+```bash
+git add .
+git commit -m "Update homepage"
+git push
+```
+
+## 上线前检查清单
+
+- [ ] `_config.yml`：姓名、中文名、职位、院系、邮箱、办公室、Scholar / DBLP / 官方主页链接
+- [ ] `index.md`：自我介绍、招生、研究、教学、论文、学术服务——目前是陈林教授的公开资料
+- [ ] `images/`：如需照片，放入并在 `index.md` 引用
+- [ ] 核对论文列表与链接是否仍为最新（当前截至 2026 年 12 月）
+
+## 常见问题
+
+**推送后页面没更新**：GitHub Pages 构建通常要 1–2 分钟；超过 10 分钟去仓库 Actions 标签看是否构建失败。
+
+**想用自定义域名**：在仓库根目录加一个名为 `CNAME` 的文件，内容写你的域名；再到域名服务商把 DNS 的 CNAME 指向 `你的用户名.github.io`。
+
+**不想暴露邮箱**：在 `_config.yml` 里改成图片邮箱或表单链接，`index.md` 里不要写明文邮箱。
