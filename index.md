@@ -5,31 +5,13 @@ title: Home
 
 ## About
 
-I am a full professor in the Software Institute at Nanjing University. My main research interests include intelligent software systems, programming languages, and program analysis.
+I am a Professor at the Software Institute, Nanjing University. My research focuses on Programming Languages and Systems for High-Quality Software, particularly the foundations and technologies for building trustworthy and efficient software systems.
 
-I aim to develop program analysis and testing techniques that are rigorous enough to be trusted and intelligent enough to be practical — helping engineers build and evolve reliable software systems at scale.
-
-Our group works on programming languages, program analysis, software testing and debugging, and software evolution and refactoring. We are actively recruiting PhD students, Master's students, and undergraduate researchers. If you are interested in these topics, please contact me at **lchen@nju.edu.cn**.
-
-## Research interests
-
-- Programming languages
-- Program analysis
-- Software evolution and refactoring
-- Software testing and debugging
-- Intelligent software systems
+Our group is seeking PhD, Master's, and undergraduate students interested in programming languages and systems, from theoretical foundations to practical implementations. We also value curiosity about emerging technologies, especially AI.
 
 ## News
 
-- **[2026.XX]** — [Paper accepted / award / talk / new position.]
-- **[2025.XX]** — [News item.]
-- **[2024.XX]** — [News item.]
-
-## Selected projects
-
-- **[Project name](#)** — [One-line description of the project and what makes it interesting.] [Code](https://github.com/) · [Demo](https://)
-- **[Project name](#)** — [One-line description.] [Paper](https://) · [Code](https://github.com/)
-- **[Project name](#)** — [One-line description.]
+{% include news.html %}
 
 ## Selected publications
 
@@ -73,17 +55,6 @@ Full publication list: [Google Scholar](https://scholar.google.com/citations?use
 5. Zhaoqiang Guo, Shiran Liu, Xutong Liu, Wei Lai, Mingliang Ma, Xu Zhang, Chao Ni, Yibiao Yang, Yanhui Li, **Lin Chen**, Guoqiang Zhou, Yuming Zhou: "Code-line-level bugginess identification: How far have we come, and how far have we yet to go?". *ACM Trans. Softw. Eng. Methodol.*, 32(4), Article 102, 2023.
 6. Zhaoqiang Guo, Tingting Tan, Shiran Liu, Xutong Liu, Wei Lai, Yibiao Yang, Yanhui Li, **Lin Chen**, Wei Dong, Yuming Zhou: "Mitigating False Positive Static Analysis Warnings: Progress, Challenges, and Opportunities". *IEEE Trans. Software Eng.*, 49(12): 5154–5188, 2023.
 
-## Students
-
-Our research group is actively recruiting PhD, Master's, and undergraduate students. If you are interested in programming languages, program analysis, software testing and debugging, or intelligent software systems, please email me at **lchen@nju.edu.cn** with your CV.
-
-- **2027 entry** — 2–3 Master's students (recommended admission).
-- **2027 entry** — 1 PhD student (application-based assessment).
-- **Undergraduate researchers** — applications welcome at any time.
-
-- [Student name], [program], [year] — [topic]
-- [Student name], [program], [year] — [topic]
-
 ## Teaching
 
 - Compiler Principles and Techniques, Nanjing University, 2011–present
@@ -96,9 +67,4 @@ Our research group is actively recruiting PhD, Master's, and undergraduate stude
 
 **Journal reviewing:** IEEE Transactions on Software Engineering (TSE), ACM Transactions on Software Engineering and Methodology (TOSEM), Information and Software Technology (IST), Journal of Software: Evolution and Process (JSEP), Journal of Systems and Software (JSS), Frontiers of Computer Science (FCS), Journal of Computer Science and Technology (JCST), Science China: Information Sciences (SCIS), ACM Computing Surveys (CSUR), Automated Software Engineering (ASE), Journal of Systems Architecture (JSA), IET Software.
 
-**Program committees:** FSE 2027/2024, ICSME 2027/2026, SANER 2025/2023 (ERA), AST 2023, AITest 2023/2022/2021/2020, ChinaSoft 2026/2025.
-
-## Awards and honors
-
-- **[Year]** — [Award name]
-- **[Year]** — [Award name]
+**Program committees and Reviewing:** FSE 2027/2024, ICSME 2027/2026, SANER 2025/2023 (ERA), AST 2023, AITest 2023/2022/2021/2020, ChinaSoft 2026/2025.

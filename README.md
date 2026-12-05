@@ -34,6 +34,17 @@ homepage/
 
 **换主题**：编辑 `_config.yml` 的 `site_theme`，可选 `classic` / `ink` / `nju` / `journal`。改完推送即可，GitHub Pages 上的 Jekyll 会按这个字段加载对应 CSS。想加新主题，在 `assets/css/themes/` 放一个 `<名字>.css`，再把名字加进 `tools/preview.py` 顶部的 `THEMES` 列表。
 
+**更新 News**：不用改 `index.md`。在 `_news/` 目录下新建一个 Markdown 文件，文件名格式 `YYYY-MM-DD-描述.md`，内容这样写：
+
+```markdown
+---
+date: 2026-09-01
+---
+Paper accepted at ICSE 2027. [arXiv](https://arxiv.org/)
+```
+
+按 `date` 自动倒序，只显示最近 N 条，N 由 `_config.yml` 的 `news_limit` 控制（当前 5）。本地预览脚本会读同一目录，行为与 GitHub Pages 一致。
+
 **改个人信息**：编辑 `_config.yml` 里的 `name`、`name_second`、`position`、`affiliation`、`email`、`office`、`scholar`、`dblp`、`homepage`、`updated`。
 
 **加照片**：把照片放进 `images/`，然后在 `_config.yml` 里设置 `photo: images/photo.jpg`。留空时页面显示占位方块。

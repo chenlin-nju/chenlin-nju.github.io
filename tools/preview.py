@@ -54,6 +54,31 @@ def load_css(theme):
     return path.read_text(encoding="utf-8")
 
 
+def render_news(limit):
+    """读取 _news/ 下所有 md，按 date 倒序取前 limit 条，返回列表 markdown。"""
+    news_dir = ROOT / "_news"
+    if not news_dir.exists():
+        return ""
+    items = []
+    for path in news_dir.glob("*.md"):
+        front, body = split_front_matter(
+            path.read_text(encoding="utf-8")
+        )
+        date = front.get("date", "")
+        if date:
+            label = date[:7].replace("-", ".")
+            items.append((date, label, body.strip()))
+    items.sort(key=lambda x: x[0], reverse=True)
+    items = items[:limit]
+    lines = []
+    for _, label, body in items:
+        text = " ".join(
+            line.strip() for line in body.splitlines() if line.strip()
+        )
+        lines.append("- **[%s]** — %s" % (label, text))
+    return "\n".join(lines)
+
+
 def render(html_template, css):
     html = html_template.replace("__CSS__", "<style>\n" + css + "\n</style>")
     return html
@@ -64,6 +89,11 @@ def main():
     front, source = split_front_matter(
         (ROOT / "index.md").read_text(encoding="utf-8")
     )
+    try:
+        limit = int(config.get("news_limit", "5"))
+    except ValueError:
+        limit = 5
+    source = source.replace("{% include news.html %}", render_news(limit))
     body = markdown.markdown(
         source, extensions=["extra", "sane_lists", "toc"]
     )
