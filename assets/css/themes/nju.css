@@ -49,9 +49,6 @@ body {
   flex: none;
   object-fit: cover;
   border-radius: 2px;
-  border: 1px solid var(--line);
-  padding: 4px;
-  background: var(--bg);
 }
 
 .photo-placeholder {

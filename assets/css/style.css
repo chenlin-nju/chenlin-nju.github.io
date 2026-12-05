@@ -38,7 +38,6 @@ body {
   flex: none;
   object-fit: cover;
   border-radius: 6px;
-  border: 1px solid var(--line);
 }
 
 .photo-placeholder {

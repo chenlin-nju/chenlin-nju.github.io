@@ -2,6 +2,13 @@
 # To add a news item, insert a new line at the TOP of the list:
 #   - "**2026.12** — Your one-line news goes here."
 # Lines below are examples; replace them with real updates.
-- "**2026.09** — Paper accepted at ICSE 2027."
-- "**2026.05** — Gave an invited talk at the Software Engineering Seminar."
-- "**2025.11** — New paper on program analysis appeared in TSE."
+#- "**2026.09** — Paper accepted at ICSE 2027."
+#- "**2026.05** — Gave an invited talk at the Software Engineering Seminar."
+#- "**2025.11** — New paper on program analysis appeared in TSE."
+- "**2026.10** — Paper on software testing accepted for publication in IEEE TSE."
+- "**2026.04** — Paper on software testing accepted for publication in ACM TOSEM."
+- "**2026.01** — Paper on software engineering accepted for publication in ACM TOSEM."
+- "**2025.09** — Paper on program translation accepted for publication in IEEE TSE."
+- "**2025.03** — Paper on defect prediction accepted at ICSE 2025."
+- "**2025.03** — Paper on technical debt accepted for publication in IEEE TSE."
+- "**2025.02** — Paper on robotic visual GUI testing accepted for publication in IEEE TSE."

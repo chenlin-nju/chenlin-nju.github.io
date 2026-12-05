@@ -67,4 +67,4 @@ Full publication list: [Google Scholar](https://scholar.google.com/citations?use
 
 **Journal reviewing:** IEEE Transactions on Software Engineering (TSE), ACM Transactions on Software Engineering and Methodology (TOSEM), Information and Software Technology (IST), Journal of Software: Evolution and Process (JSEP), Journal of Systems and Software (JSS), Frontiers of Computer Science (FCS), Journal of Computer Science and Technology (JCST), Science China: Information Sciences (SCIS), ACM Computing Surveys (CSUR), Automated Software Engineering (ASE), Journal of Systems Architecture (JSA), IET Software.
 
-**Program committees and Reviewing:** FSE 2027/2024, ICSME 2027/2026, SANER 2025/2023 (ERA), AST 2023, AITest 2023/2022/2021/2020, ChinaSoft 2026/2025.
+**Program committees and reviewing:** FSE 2027/2024, ICSME 2027/2026, SANER 2025/2023 (ERA), AST 2023, AITest 2023/2022/2021/2020, ChinaSoft 2026/2025.

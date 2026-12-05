@@ -19,7 +19,7 @@ url: "https://chenlin-nju.github.io"
 github: chenlin-nju
 markdown: kramdown
 
-news_limit: 5
+news_limit: 10
 
 exclude:
   - tools
