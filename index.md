@@ -7,9 +7,9 @@ title: Home
 
 I am a full professor in the Software Institute at Nanjing University. My main research interests include intelligent software systems, programming languages, and program analysis.
 
-Our group works on programming languages, program analysis, software testing and debugging, and software evolution and refactoring. We are always looking for motivated students who enjoy building rigorous software engineering tools and systems.
+I aim to develop program analysis and testing techniques that are rigorous enough to be trusted and intelligent enough to be practical — helping engineers build and evolve reliable software systems at scale.
 
-[Add your education, previous appointments, and a one-line research vision here.]
+Our group works on programming languages, program analysis, software testing and debugging, and software evolution and refactoring. We are actively recruiting PhD students, Master's students, and undergraduate researchers. If you are interested in these topics, please contact me at **lchen@nju.edu.cn**.
 
 ## Research interests
 
