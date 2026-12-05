@@ -1,4 +1,3 @@
-{% assign items = site.news | sort: 'date' | reverse %}
-{% for item in items limit: site.news_limit %}
-- **[{{ item.date | date: '%Y.%m' }}]** — {{ item.content | strip }}
+{% for item in site.data.news limit: site.news_limit %}
+- {{ item }}
 {% endfor %}

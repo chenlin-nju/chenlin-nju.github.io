@@ -11,6 +11,8 @@ homepage/
 ├── _config.yml               站点信息 + site_theme（换主题改这里）
 ├── _layouts/default.html     页面外壳（一般不用改）
 ├── index.md                  主页正文，你要改的主要是这个文件
+├── _data/news.yml            News 列表，每行一条，最新的放最上面
+├── _includes/news.html       读取 News 的片段（一般不用改）
 ├── assets/css/style.css      默认样式占位（classic 副本）
 ├── assets/css/themes/*.css   四套主题样式
 ├── images/                   放照片和项目截图
@@ -34,16 +36,14 @@ homepage/
 
 **换主题**：编辑 `_config.yml` 的 `site_theme`，可选 `classic` / `ink` / `nju` / `journal`。改完推送即可，GitHub Pages 上的 Jekyll 会按这个字段加载对应 CSS。想加新主题，在 `assets/css/themes/` 放一个 `<名字>.css`，再把名字加进 `tools/preview.py` 顶部的 `THEMES` 列表。
 
-**更新 News**：不用改 `index.md`。在 `_news/` 目录下新建一个 Markdown 文件，文件名格式 `YYYY-MM-DD-描述.md`，内容这样写：
+**更新 News**：不用改 `index.md`，只编辑一个文件 `_data/news.yml`。每行一条新闻，**最新的写在最上面**：
 
-```markdown
----
-date: 2026-09-01
----
-Paper accepted at ICSE 2027. [arXiv](https://arxiv.org/)
+```yaml
+- "**2026.12** — Paper accepted at NeurIPS 2026. [arXiv](https://arxiv.org/)"
+- "**2026.09** — Gave an invited talk at ICSE 2026."
 ```
 
-按 `date` 自动倒序，只显示最近 N 条，N 由 `_config.yml` 的 `news_limit` 控制（当前 5）。本地预览脚本会读同一目录，行为与 GitHub Pages 一致。
+加新闻就是在列表顶部加一行；删旧新闻就删掉对应行。页面只显示最上面 N 条，N 由 `_config.yml` 的 `news_limit` 控制（当前 5）。日期和正文写成一行 Markdown，链接直接用 `[文字](网址)`。本地预览脚本读的是同一个文件，双击 `preview.bat` 即可看到效果。
 
 **改个人信息**：编辑 `_config.yml` 里的 `name`、`name_second`、`position`、`affiliation`、`email`、`office`、`scholar`、`dblp`、`homepage`、`updated`。
 

@@ -55,28 +55,22 @@ def load_css(theme):
 
 
 def render_news(limit):
-    """读取 _news/ 下所有 md，按 date 倒序取前 limit 条，返回列表 markdown。"""
-    news_dir = ROOT / "_news"
-    if not news_dir.exists():
+    """读取 _data/news.yml，取前 limit 条（最新的在最上面），返回列表 markdown。"""
+    path = ROOT / "_data" / "news.yml"
+    if not path.exists():
         return ""
     items = []
-    for path in news_dir.glob("*.md"):
-        front, body = split_front_matter(
-            path.read_text(encoding="utf-8")
-        )
-        date = front.get("date", "")
-        if date:
-            label = date[:7].replace("-", ".")
-            items.append((date, label, body.strip()))
-    items.sort(key=lambda x: x[0], reverse=True)
-    items = items[:limit]
-    lines = []
-    for _, label, body in items:
-        text = " ".join(
-            line.strip() for line in body.splitlines() if line.strip()
-        )
-        lines.append("- **[%s]** — %s" % (label, text))
-    return "\n".join(lines)
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("- "):
+            continue
+        value = stripped[2:].strip()
+        if value.startswith('"') and value.endswith('"'):
+            value = value[1:-1]
+        elif value.startswith("'") and value.endswith("'"):
+            value = value[1:-1]
+        items.append(value)
+    return "\n".join("- " + item for item in items[:limit])
 
 
 def render(html_template, css):

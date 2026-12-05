@@ -21,10 +21,6 @@ markdown: kramdown
 
 news_limit: 5
 
-collections:
-  news:
-    output: false
-
 exclude:
   - tools
   - README.md
