@@ -54,7 +54,7 @@ def load_css(theme):
 
 
 def render(html_template, css):
-    html = html_template.replace("__CSS__", css)
+    html = html_template.replace("__CSS__", "<style>\n" + css + "\n</style>")
     return html
 
 
