@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div class="page-rule"></div>
 <div class="wrap">
   <header class="site-header">
     {% if site.photo %}
@@ -17,16 +16,15 @@
     <div class="photo photo-placeholder">Photo</div>
     {% endif %}
     <div class="header-info">
-      <h1 class="name-en">{{ site.name }}</h1>
-      <p class="name-zh">{{ site.name_second }}</p>
-      <p class="identity">{{ site.position }} <span class="sep">/</span> {{ site.affiliation }}</p>
+      <h1>{{ site.name }} <span class="name-second">{{ site.name_second }}</span></h1>
+      <p class="affiliation">{{ site.position }} · {{ site.affiliation }}</p>
       <p class="office">{{ site.office }}</p>
       <p class="links">
-        <a href="mailto:{{ site.email }}">✉ {{ site.email }}</a>
-        <a href="{{ site.homepage }}">[Homepage]</a>
-        <a href="{{ site.scholar }}">[Google Scholar]</a>
-        <a href="{{ site.dblp }}">[DBLP]</a>
-        <a href="https://github.com/{{ site.github }}">[GitHub]</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+        <a href="{{ site.homepage }}">Homepage</a>
+        <a href="{{ site.scholar }}">Scholar</a>
+        <a href="{{ site.dblp }}">DBLP</a>
+        <a href="https://github.com/{{ site.github }}">GitHub</a>
       </p>
     </div>
   </header>
@@ -47,8 +45,8 @@
   </main>
 
   <footer>
-    <span>© {{ site.name }} · {{ site.affiliation }}</span>
     <span>Last updated: {{ site.updated }}</span>
+    <a href="https://github.com/{{ site.github }}/{{ site.github }}.github.io">Source</a>
   </footer>
 </div>
 </body>
