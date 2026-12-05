@@ -1,18 +1,21 @@
 # 个人学术主页
 
-基于 Jekyll 的静态个人主页。所有正文都用 Markdown 写，GitHub Pages 会自动构建，无需服务器。版式参照 Stanford 学者主页的克制风格：白底、单栏、信息优先。
+基于 Jekyll 的静态个人主页。所有正文都用 Markdown 写，GitHub Pages 会自动构建，无需服务器。
+
+**多主题**：改 `_config.yml` 里的 `site_theme` 一行即可换风格，无需改正文或样式文件。内置四套主题：`classic`（蓝白学术，默认）、`ink`（黑白极简）、`nju`（紫金）、`journal`（衬线学术）。本地运行 `python tools/preview.py` 会一次性生成全部主题预览到 `preview/themes/`。
 
 ## 文件结构
 
 ```
 homepage/
-├── _config.yml            站点信息：姓名、职位、邮箱、链接
-├── _layouts/default.html  页面外壳（一般不用改）
-├── index.md               主页正文，你要改的主要是这个文件
-├── assets/css/style.css   样式（一般不用改）
-├── images/                放照片和项目截图
-├── tools/preview.py       本地预览脚本
-└── README.md              本说明
+├── _config.yml               站点信息 + site_theme（换主题改这里）
+├── _layouts/default.html     页面外壳（一般不用改）
+├── index.md                  主页正文，你要改的主要是这个文件
+├── assets/css/style.css      默认样式占位（classic 副本）
+├── assets/css/themes/*.css   四套主题样式
+├── images/                   放照片和项目截图
+├── tools/preview.py          本地预览脚本
+└── README.md                 本说明
 ```
 
 ## 日常修改
@@ -28,6 +31,8 @@ homepage/
 
 - **2026.09** — Paper accepted at NeurIPS 2026.
 ```
+
+**换主题**：编辑 `_config.yml` 的 `site_theme`，可选 `classic` / `ink` / `nju` / `journal`。改完推送即可，GitHub Pages 上的 Jekyll 会按这个字段加载对应 CSS。想加新主题，在 `assets/css/themes/` 放一个 `<名字>.css`，再把名字加进 `tools/preview.py` 顶部的 `THEMES` 列表。
 
 **改个人信息**：编辑 `_config.yml` 里的 `name`、`name_second`、`position`、`affiliation`、`email`、`office`、`scholar`、`dblp`、`homepage`、`updated`。
 

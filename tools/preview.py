@@ -1,9 +1,14 @@
 """本地预览：把 Markdown 渲染成与 GitHub Pages 一致的静态页面。
 
+支持多主题：改 _config.yml 的 theme 字段即可切换。
+同时生成 preview/themes/ 下所有主题的预览，方便对比。
+
 用法：
     python tools/preview.py
 
-生成 preview/index.html，直接在浏览器打开即可。
+生成：
+    preview/index.html              当前主题（theme 字段指定）
+    preview/themes/<theme>.html     各主题预览
 """
 
 from pathlib import Path
@@ -12,6 +17,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "preview"
+THEMES = ["classic", "ink", "nju", "journal"]
 
 
 def load_config():
@@ -39,6 +45,19 @@ def split_front_matter(text):
     return {}, text
 
 
+def load_css(theme):
+    if theme == "classic":
+        path = ROOT / "assets" / "css" / "style.css"
+    else:
+        path = ROOT / "assets" / "css" / "themes" / (theme + ".css")
+    return path.read_text(encoding="utf-8")
+
+
+def render(html_template, css):
+    html = html_template.replace("__CSS__", css)
+    return html
+
+
 def main():
     config = load_config()
     front, source = split_front_matter(
@@ -47,8 +66,6 @@ def main():
     body = markdown.markdown(
         source, extensions=["extra", "sane_lists", "toc"]
     )
-
-    css = (ROOT / "assets" / "css" / "style.css").read_text(encoding="utf-8")
 
     html = (ROOT / "_layouts" / "default.html").read_text(encoding="utf-8")
 
@@ -64,13 +81,36 @@ def main():
     )
     for key, value in config.items():
         html = html.replace("{{ site.%s }}" % key, value)
-    html = html.replace("{{ page.title }}", front.get("title", "首页"))
+    html = html.replace("{{ page.title }}", front.get("title", "Home"))
     html = html.replace("{{ content }}", body)
-    html = html.replace('<link rel="stylesheet" href="assets/css/style.css">', "<style>\n" + css + "\n</style>")
+    html = html.replace(
+        '<link rel="stylesheet" href="assets/css/themes/'
+        + config.get("site_theme", "classic")
+        + '.css">',
+        "__CSS__",
+    )
 
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "index.html").write_text(html, encoding="utf-8")
-    print("预览已生成：" + str(OUT / "index.html"))
+    (OUT / "themes").mkdir(parents=True, exist_ok=True)
+
+    current = config.get("site_theme", "classic") or "classic"
+    pages = []
+    for theme in THEMES:
+        css = load_css(theme)
+        page = render(html, css)
+        (OUT / "themes" / (theme + ".html")).write_text(page, encoding="utf-8")
+        pages.append(theme)
+        if theme == current:
+            (OUT / "index.html").write_text(page, encoding="utf-8")
+
+    if current not in THEMES:
+        css = load_css(current)
+        (OUT / "index.html").write_text(render(html, css), encoding="utf-8")
+        pages.append(current)
+
+    print("当前主题：" + current)
+    print("已生成：" + str(OUT / "index.html"))
+    print("全部主题预览：" + ", ".join(pages))
 
 
 if __name__ == "__main__":
