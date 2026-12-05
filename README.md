@@ -19,7 +19,9 @@ homepage/
 
 页面按顶尖学者主页的经典结构组织，章节顺序：About / Research interests / News / Selected projects / Selected publications / Students / Teaching / Academic service / Awards and honors。`##` 标题会自动生成导航锚点。
 
-已填入的确定信息（来自南京大学软件学院公开主页）：身份与研究方向、招生名额、26 篇论文（2023–2026）、5 门课程、期刊审稿与会议 PC 列表。仍为 `[占位符]`、需要你自己补的部分：个人教育背景、News 动态、Projects、学生名单、Awards。
+已填入的确定信息（来自南京大学软件学院公开主页）：身份与研究方向、招生名额、26 篇论文（2023–2026）、5 门课程、期刊审稿与会议 PC 列表。仍为 `[占位符]`、需要你自己补的部分：个人教育背景、研究格言、News 动态、Projects、学生名单、Awards。
+
+**视觉风格**：南大紫金配色 + 双语身份 + 论文条目前期刊标签，取的是"南大系学者主页的气质"，版式、导航、标签样式均为本站原创，未复制 Minxue Pan 或院系模板的布局与配色。想换回纯蓝学术风，改 `_config.yml` 无用，直接改 `assets/css/style.css` 顶部的 CSS 变量即可。
 
 **改正文**：编辑 `index.md`，只写 Markdown。例如：
 
