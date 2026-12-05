@@ -57,11 +57,11 @@ Full publication list: [Google Scholar](https://scholar.google.com/citations?use
 
 ## Teaching
 
-- Compiler Principles and Techniques, Nanjing University, 2011–present
-- Algorithm Design and Analysis, Nanjing University, 2025–present
-- Software Requirement Engineering, Nanjing University, 2016–2023
-- Software Analysis and Testing, Nanjing University, 2014–2018
-- Introduction to Software Maintenance and Evolution, Nanjing University, 2020–2023
+- Compiler Principles and Techniques, Undergraduate
+- Algorithm Design and Analysis, Undergraduate
+- Software Requirement Engineering, Undergraduate
+- Software Analysis and Testing, Graduate
+- Introduction to Software Maintenance and Evolution, Graduate
 
 ## Academic service
 
