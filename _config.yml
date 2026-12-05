@@ -1,4 +1,4 @@
-site_theme: classic
+site_theme: nju
 
 title: Lin Chen
 description: Lin Chen — Professor at the Software Institute, Nanjing University
@@ -8,7 +8,7 @@ position: Professor
 affiliation: Software Institute, Nanjing University
 email: lchen@nju.edu.cn
 office: FeiYimin Building, Nanjing University, Nanjing 210093, China
-photo: ""
+photo: images/photo.jpg
 scholar: https://scholar.google.com/citations?user=kuWNhAoAAAAJ&hl=en
 dblp: https://dblp.org/pid/13/3479-15.html
 homepage: https://software.nju.edu.cn/lchen/index.html

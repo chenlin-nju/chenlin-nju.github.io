@@ -13,6 +13,7 @@
 
 from pathlib import Path
 import re
+import shutil
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +93,13 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "themes").mkdir(parents=True, exist_ok=True)
+
+    images_src = ROOT / "images"
+    if images_src.exists():
+        images_dst = OUT / "images"
+        if images_dst.exists():
+            shutil.rmtree(images_dst)
+        shutil.copytree(images_src, images_dst)
 
     current = config.get("site_theme", "classic") or "classic"
     pages = []
