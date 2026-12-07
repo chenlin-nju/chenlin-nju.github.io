@@ -1,0 +1,27 @@
+site_theme: nju
+
+title: Lin Chen
+description: Lin Chen — Professor at the Software Institute, Nanjing University
+name: Lin Chen
+name_second: 陈林
+position: Professor
+affiliation: Software Institute, Nanjing University
+email: lchen@nju.edu.cn
+office: FeiYimin Building, Nanjing University, Nanjing 210093, China
+photo: images/photo.jpg
+scholar: https://scholar.google.com/citations?user=kuWNhAoAAAAJ&hl=en
+dblp: https://dblp.org/pid/13/3479-15.html
+homepage: https://software.nju.edu.cn/lchen/index.html
+updated: December 2026
+
+baseurl: ""
+url: "https://chenlin-nju.github.io"
+github: chenlin-nju
+markdown: kramdown
+
+news_limit: 10
+
+exclude:
+  - tools
+  - README.md
+  - preview
