@@ -1,2 +1,5 @@
 preview/
 .DS_Store
+tools
+preview.bat
+README.md
