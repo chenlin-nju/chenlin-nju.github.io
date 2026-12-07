@@ -8,6 +8,19 @@
 <link rel="stylesheet" href="assets/css/themes/{{ site.site_theme }}.css">
 </head>
 <body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#about">{{ site.name }}</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#selected-publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#academic-service">Service</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
   <header class="site-header">
     {% if site.photo %}
@@ -22,19 +35,9 @@
       <p class="links">
         <a href="mailto:{{ site.email }}">Email</a>
         <a href="{{ site.homepage }}">Homepage</a>
-        <a href="{{ site.scholar }}">Scholar</a>
-        <a href="{{ site.dblp }}">DBLP</a>
       </p>
     </div>
   </header>
-
-  <nav class="site-nav">
-    <a href="#about">About</a>
-    <a href="#news">News</a>
-    <a href="#selected-publications">Publications</a>
-    <a href="#teaching">Teaching</a>
-    <a href="#academic-service">Service</a>
-  </nav>
 
   <main>
 {{ content }}

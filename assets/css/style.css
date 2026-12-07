@@ -5,6 +5,7 @@
   --line: #dde3e8;
   --panel: #f5f7f9;
   --bg: #ffffff;
+  --maxw: 800px;
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +22,7 @@ body {
 }
 
 .wrap {
-  max-width: 800px;
+  max-width: var(--maxw);
   margin: 0 auto;
   padding: 64px 24px 80px;
 }
@@ -102,18 +103,49 @@ body {
 }
 
 .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.nav-brand {
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--purple-deep, var(--ink));
+  white-space: nowrap;
+}
+.nav-brand:hover {
+  color: var(--purple, var(--ink));
+  text-decoration: none;
+}
+.nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 32px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9rem;
+  gap: 4px 10px;
 }
-
-.site-nav a { color: var(--muted); }
-.site-nav a:hover { color: var(--accent); text-decoration: none; }
+.nav-links a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.nav-links a:hover {
+  color: var(--purple, var(--ink));
+  background: var(--panel, transparent);
+  text-decoration: none;
+}
 
 a {
   color: var(--accent);
@@ -129,7 +161,7 @@ main h2 {
   margin: 44px 0 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 20px;
+  scroll-margin-top: 76px;
 }
 
 main h2:first-child { margin-top: 8px; }
@@ -179,7 +211,14 @@ footer {
   .photo { width: 96px; height: 120px; }
   .site-header h1 { font-size: 1.75rem; }
   .name-second { display: block; margin: 2px 0 0; }
-  main h2 { font-size: 1.25rem; }
-  .site-nav { gap: 6px 16px; }
+  main h2 { font-size: 1.25rem; scroll-margin-top: 104px; }
+  .nav-inner {
+    height: auto;
+    min-height: 52px;
+    padding: 8px 18px;
+  }
+  .nav-brand { display: none; }
+  .nav-links { width: 100%; gap: 4px 8px; }
+  .nav-links a { padding: 6px 8px; font-size: 0.8rem; }
   footer { flex-direction: column; gap: 4px; }
 }
